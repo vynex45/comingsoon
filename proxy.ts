@@ -2,7 +2,9 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 function isComingSoonEnabled(): boolean {
-  return process.env.COMING_SOON?.trim().toLowerCase() === "true";
+  // Default to enabled when COMING_SOON is unset (e.g., on Vercel before env vars are added);
+  // explicitly set COMING_SOON=false to serve the normal site.
+  return process.env.COMING_SOON?.trim().toLowerCase() !== "false";
 }
 
 export function proxy(request: NextRequest) {
